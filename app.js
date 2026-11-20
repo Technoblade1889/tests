@@ -926,6 +926,7 @@ function dayResourceLinks(lines) {
 function renderDailyPlan() {
   const wrap = document.getElementById("daily-plan-wrap");
   if (!wrap || typeof DAILY_PLAN === "undefined") return;
+  wrap.innerHTML = ""; // 切月时先清空，否则每切一次就多叠一张卡片
 
   const m = monthByKey[currentMonthKey];
   const days = DAILY_PLAN[currentMonthKey] || [];
